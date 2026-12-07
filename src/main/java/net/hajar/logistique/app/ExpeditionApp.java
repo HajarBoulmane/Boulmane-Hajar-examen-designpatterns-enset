@@ -6,6 +6,8 @@
     import javafx.geometry.Insets;
     import javafx.scene.Scene;
     import javafx.scene.control.*;
+    import net.hajar.logistique.securite.Role;
+    import net.hajar.logistique.securite.SecurityContext;
     import javafx.scene.layout.*;
     import javafx.stage.Stage;
     
@@ -53,7 +55,7 @@
     
         @Override
         public void start(Stage stage) {
-    
+            SecurityContext.getInstance().setRole(Role.AGENT);
             Label titre = new Label("GESTION DES EXPÉDITIONS");
     
             titre.setStyle(
