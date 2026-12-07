@@ -11,7 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class Question5Test {
+class TestAmeliore {
 
     private Site site(String code, String nom, TypeSite type) {
         return new Site(code, nom, type);
