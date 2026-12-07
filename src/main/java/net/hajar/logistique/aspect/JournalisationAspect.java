@@ -11,7 +11,7 @@ import org.aspectj.lang.annotation.Pointcut;
 @DeclarePrecedence("net.hajar.logistique.aspect.JournalisationAspect, net.hajar.logistique.aspect.ControleAccesAspect")
 public class JournalisationAspect {
 
-    @Pointcut("execution(* net.hajar.logistique.modele..*.*(..)) && !execution(String *.toString())")
+    @Pointcut("execution(* net.hajar.logistique.modele..*.*(..)) && !execution(* *.get*(..)) && !execution(* *.equals(..)) && !execution(* *.hashCode(..)) && !execution(String *.toString())")
     public void methodesModele() { }
 
     @Around("methodesModele()")

@@ -32,17 +32,17 @@ public class Main {
         exp.ajouterTroncon(t2);
 
         essayer("Cout sans option (attendu 27.2 + 35.4 = 62.6)",
-                () -> System.out.println("Cout = " + exp.estimerCout() + " DH"));
+                () -> System.out.println(String.format("Cout = %.2f DH", exp.estimerCout())));
 
         essayer("Options cumulees sur t1 (+3 +7, attendu 72.6)", () -> {
             t1.ajouterOption(SuiviRenforce::new);
             t1.ajouterOption(ManutentionSpeciale::new);
-            System.out.println("Cout = " + exp.estimerCout() + " DH");
+            System.out.println(String.format("Cout = %.2f DH", exp.estimerCout()));
         });
 
         essayer("Remplacement de la politique de t2 par l'adaptateur", () -> {
             t2.setPolitique(new AncienCalculateurAdapter(new AncienCalculateur()));
-            System.out.println("Cout = " + exp.estimerCout() + " DH");
+            System.out.println(String.format("Cout = %.2f DH", exp.estimerCout()));
         });
 
         essayer("Chainage invalide (kenitra -> casa puis rabat -> casa)",
